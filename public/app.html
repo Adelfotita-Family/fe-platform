@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ZERO/STACK — платформа</title>
+<meta name="theme-color" content="#050505">
+<meta name="description" content="Учебная платформа: Frontend, Backend и Fullstack с нуля. Редактор кода с автотестами, тренажёры SQL и API, наставник.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;500;700&family=Doto:wght@600;900&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="/vendor/codemirror/lib/codemirror.css">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="boot" id="boot" role="status" aria-live="polite">
+  <svg class="boot-logo" viewBox="0 0 15 21" aria-hidden="true"><circle cx="4.5" cy="1.5" r="1.15"/><circle cx="7.5" cy="1.5" r="1.15"/><circle cx="10.5" cy="1.5" r="1.15"/><circle cx="1.5" cy="4.5" r="1.15"/><circle cx="13.5" cy="4.5" r="1.15"/><circle cx="1.5" cy="7.5" r="1.15"/><circle cx="10.5" cy="7.5" r="1.15"/><circle cx="13.5" cy="7.5" r="1.15"/><circle cx="1.5" cy="10.5" r="1.15"/><circle cx="7.5" cy="10.5" r="1.15"/><circle cx="13.5" cy="10.5" r="1.15"/><circle cx="1.5" cy="13.5" r="1.15"/><circle cx="4.5" cy="13.5" r="1.15"/><circle cx="13.5" cy="13.5" r="1.15"/><circle cx="1.5" cy="16.5" r="1.15"/><circle cx="13.5" cy="16.5" r="1.15"/><circle cx="4.5" cy="19.5" r="1.15"/><circle cx="7.5" cy="19.5" r="1.15"/><circle cx="10.5" cy="19.5" r="1.15"/></svg>
+  <p id="bootText">Загружаем платформу…</p>
+</div>
+<script>setTimeout(function(){var t=document.getElementById("bootText");if(t&&!document.getElementById("boot").hidden)t.textContent="Сервер просыпается после простоя — это может занять до минуты.";},4000);</script>
+<main class="auth" id="auth" hidden>
+  <div class="auth-card">
+    <a class="auth-back" href="/">← На главную</a>
+    <div class="auth-logo" aria-hidden="true"><svg viewBox="0 0 15 21"><circle cx="4.5" cy="1.5" r="1.15"/><circle cx="7.5" cy="1.5" r="1.15"/><circle cx="10.5" cy="1.5" r="1.15"/><circle cx="1.5" cy="4.5" r="1.15"/><circle cx="13.5" cy="4.5" r="1.15"/><circle cx="1.5" cy="7.5" r="1.15"/><circle cx="10.5" cy="7.5" r="1.15"/><circle cx="13.5" cy="7.5" r="1.15"/><circle cx="1.5" cy="10.5" r="1.15"/><circle cx="7.5" cy="10.5" r="1.15"/><circle cx="13.5" cy="10.5" r="1.15"/><circle cx="1.5" cy="13.5" r="1.15"/><circle cx="4.5" cy="13.5" r="1.15"/><circle cx="13.5" cy="13.5" r="1.15"/><circle cx="1.5" cy="16.5" r="1.15"/><circle cx="13.5" cy="16.5" r="1.15"/><circle cx="4.5" cy="19.5" r="1.15"/><circle cx="7.5" cy="19.5" r="1.15"/><circle cx="10.5" cy="19.5" r="1.15"/></svg></div>
+    <div><span class="eyebrow">00 / Вход в платформу</span><h1>ZERO<i>/</i>STACK</h1></div>
+    <p>Три направления: Frontend, Backend и Fullstack. Войди, чтобы прогресс сохранялся на любом устройстве.</p>
+    <div class="seg" id="authSwitch" role="group" aria-label="Вход или регистрация">
+      <button type="button" data-auth="login" aria-pressed="true">Вход</button>
+      <button type="button" data-auth="register" aria-pressed="false">Регистрация</button>
+    </div>
+    <form id="authForm" novalidate>
+      <label class="field" for="authUser">Логин<input type="text" id="authUser" autocomplete="username" autocapitalize="off" spellcheck="false" required></label>
+      <label class="field" for="authName" id="authNameRow" hidden>Как тебя зовут<input type="text" id="authName" autocomplete="name" maxlength="60"></label>
+      <label class="field" for="authPass">Пароль<input type="password" id="authPass" autocomplete="current-password" required></label>
+      <p class="hint" id="authHint"></p>
+      <p class="err" id="authErr" role="alert"></p>
+      <button class="btn cta" id="authSubmit">Войти</button>
+    </form>
+  </div>
+</main>
+<div class="shell" id="app" hidden>
+  <aside class="side" id="side" aria-label="Меню">
+    <div class="side-brand">
+      <a class="logo" href="/" aria-label="На главную ZERO/STACK"><svg viewBox="0 0 15 21" aria-hidden="true"><circle cx="4.5" cy="1.5" r="1.15"/><circle cx="7.5" cy="1.5" r="1.15"/><circle cx="10.5" cy="1.5" r="1.15"/><circle cx="1.5" cy="4.5" r="1.15"/><circle cx="13.5" cy="4.5" r="1.15"/><circle cx="1.5" cy="7.5" r="1.15"/><circle cx="10.5" cy="7.5" r="1.15"/><circle cx="13.5" cy="7.5" r="1.15"/><circle cx="1.5" cy="10.5" r="1.15"/><circle cx="7.5" cy="10.5" r="1.15"/><circle cx="13.5" cy="10.5" r="1.15"/><circle cx="1.5" cy="13.5" r="1.15"/><circle cx="4.5" cy="13.5" r="1.15"/><circle cx="13.5" cy="13.5" r="1.15"/><circle cx="1.5" cy="16.5" r="1.15"/><circle cx="13.5" cy="16.5" r="1.15"/><circle cx="4.5" cy="19.5" r="1.15"/><circle cx="7.5" cy="19.5" r="1.15"/><circle cx="10.5" cy="19.5" r="1.15"/></svg></a>
+      <div><b class="brand-name">ZERO<i>/</i>STACK</b><span id="heroTitle" class="brand-track">Веб-разработка с нуля</span><span id="heroEyebrow" hidden></span></div>
+    </div>
+    <div class="side-me">
+      <div class="lvl"><div class="lvl-badge" id="lvlNum">1</div><div class="lvl-txt"><b id="lvlTitle">Новичок</b><span id="lvlNext"></span><div class="bar"><i id="lvlBar" style="width:0"></i></div></div></div>
+      <div class="side-stats">
+        <div class="goalring" id="goalRing"></div>
+        <div class="streakbox" id="streakBox"><svg class="flame" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 6 6 6 12a6 6 0 01-12 0c0-3 1.5-4.5 3-6 0 2 1 3 2 3 0-4-1-6 1-9z"/></svg><div><b id="stStreak">0</b><span>дней подряд</span></div></div>
+      </div>
+    </div>
+    <nav class="side-nav" aria-label="Разделы">
+      <p class="nav-h">Учёба</p>
+      <button class="nav-i" data-tab="today"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/></svg><span>Сегодня</span></button>
+      <button class="nav-i" data-tab="route"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg><span>Маршрут</span></button>
+      <button class="nav-i" data-tab="practice"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg><span>Практика</span></button>
+      <button class="nav-i" data-tab="cards"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="14" height="13" rx="2"/><path d="M7 3h12a2 2 0 012 2v12"/></svg><span>Повторение</span><em class="nav-badge" id="cardsBadge" hidden></em></button>
+      <p class="nav-h">Инструменты</p>
+      <button class="nav-i" data-tab="play"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 001.8 3h10.4a2 2 0 001.8-3l-5-9V3"/><path d="M7 15h10"/></svg><span>Песочница</span></button>
+      <button class="nav-i" data-tab="gloss"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6a3 3 0 013 3v13a2 2 0 00-2-2H4zM20 4h-6a3 3 0 00-3 3v13a2 2 0 012-2h7z"/></svg><span>Словарь</span></button>
+      <p class="nav-h">Карьера</p>
+      <button class="nav-i" data-tab="vacancies"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5h8v2M3 13h18"/></svg><span>Вакансии</span></button>
+      <button class="nav-i" data-tab="applications"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 9h8M8 13h8M8 17h4"/></svg><span>Мои отклики</span></button>
+      <button class="nav-i" data-tab="candidate"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3"/><path d="M5 20a7 7 0 0114 0"/></svg><span>Профиль соискателя</span></button>
+      <button class="nav-i" data-tab="ready"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2M3 13h18"/></svg><span>Готов к работе?</span></button>
+      <button class="nav-i" data-tab="method"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 00-3.5 10.9c.6.5 1 1.2 1 2V17h5v-1.1c0-.8.4-1.5 1-2A6 6 0 0012 3z"/></svg><span>Как учиться</span></button>
+      <div id="adminTab" hidden><p class="nav-h">Администратор</p><button class="nav-i" data-tab="admin"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0113 0M16 4.5a3.5 3.5 0 010 7M18 14a6 6 0 013.5 6"/></svg><span>Ученики</span></button><button class="nav-i" data-tab="sources"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20v-1M4 12a8 8 0 018 8M4 5a15 15 0 0115 15"/></svg><span>Источники информации</span></button></div>
+    </nav>
+    <button class="side-acc" data-tab="account"><span class="avatar" id="accAvatar">?</span><span class="acc-txt"><b id="accountTab">Аккаунт</b><small>Профиль и направление</small></span></button>
+  </aside>
+  <div class="scrim" id="scrim" hidden></div>
+  <main class="main" id="main">
+    <header class="topbar">
+      <button class="iconbtn menu-btn" id="menuBtn" aria-label="Открыть меню" aria-controls="side" aria-expanded="false"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <h1 id="viewTitle">Сегодня</h1>
+      <button class="searchbtn" id="searchBtn" aria-label="Поиск по курсу" title="Поиск по курсу (Ctrl + K)"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Поиск</span><kbd>Ctrl K</kbd></button>
+      <div class="top-mini" aria-hidden="true"><span id="miniXp"></span><span id="miniStreak"></span></div>
+    </header>
+
+  <section id="tab-today" class="today"></section>
+
+  <section id="tab-route" class="route" hidden>
+    <div class="weekbar" id="weekbar"></div>
+    <article class="week" id="week"></article>
+  </section>
+
+  <div class="mapdrawer" id="mapDrawer" hidden role="dialog" aria-modal="true" aria-label="Все недели">
+    <div class="md-head"><b>Все недели</b><button class="iconbtn" id="mapClose" aria-label="Закрыть">✕</button></div>
+    <aside class="rail" id="rail" aria-label="Недели курса"></aside>
+  </div>
+
+  <section id="tab-practice" class="panel" hidden></section>
+  <section id="tab-cards" class="panel" hidden></section>
+  <section id="tab-play" class="panel" hidden></section>
+
+  <section id="tab-gloss" class="panel" hidden>
+    <div class="panel-head"><h2>Словарь разработчика</h2><span class="hint" id="glCount"></span></div>
+    <p>Слова, которые говорят в командах и спрашивают на собеседованиях: что это простыми словами, пример из жизни и, где нужно, готовый ответ для интервью.</p>
+    <div class="gl-tools">
+      <label class="gl-search"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" id="glQ" placeholder="Найти: стек, деплой, мерж, эндпоинт…" autocomplete="off" aria-label="Поиск по словарю"></label>
+      <label class="gl-int"><input type="checkbox" id="glInt"> Только с ответом для собеседования</label>
+    </div>
+    <div class="chips" id="glCats" role="group" aria-label="Категории"></div>
+    <div class="gloss" id="gloss"></div>
+  </section>
+
+  <section id="tab-method" class="panel" hidden>
+    <div class="mth-head">
+      <h2>Как учиться, чтобы помнить</h2>
+      <p>Прочитать урок и понять его — не то же самое, что запомнить. Через неделю от прочитанного остаётся немного, а от того, что ты вспоминал, объяснял и пробовал руками, — гораздо больше. Платформа построена на шести приёмах, эффективность которых подтверждена исследованиями в когнитивной психологии, и на методике PRIMM для обучения программированию.</p>
+    </div>
+
+    <h3 class="mth-h">Шесть приёмов, которые работают</h3>
+    <div class="mth-grid">
+      <article class="mth-card" style="--mc:var(--m1)">
+        <span class="mth-n">01</span><h4>Повторяй с паузами</h4>
+        <p>Память крепнет, когда ты возвращаешься к материалу через растущие промежутки: завтра, через три дня, через неделю. Пять занятий по 30 минут дают больше, чем один марафон на 2,5 часа.</p>
+        <p class="mth-here"><b>Здесь:</b> раздел «Повторение» — карточки в коробках Лейтнера. Ответил верно — карточка уходит в следующую коробку и вернётся позже, ошибся — снова завтра. Серия дней и план занятий держат ритм.</p>
+        <button class="btn sm ghost" data-tab="cards">Открыть «Повторение»</button>
+      </article>
+      <article class="mth-card" style="--mc:var(--m2)">
+        <span class="mth-n">02</span><h4>Вспоминай, а не перечитывай</h4>
+        <p>Попытка достать знание из памяти — сама по себе тренировка. Даже неудачная попытка перед ответом помогает запомнить лучше, чем ещё одно прочтение.</p>
+        <p class="mth-here"><b>Здесь:</b> в каждом разборе есть карточки <span class="mth-tag t-check">Вспомни</span> — ответ скрыт. Сначала ответь сам, вслух или в уме, потом открой и сверь. Тесты недели работают так же.</p>
+        <button class="btn sm ghost" data-tab="route">К урокам</button>
+      </article>
+      <article class="mth-card" style="--mc:var(--m3)">
+        <span class="mth-n">03</span><h4>Чередуй темы</h4>
+        <p>Когда задачи одного типа идут подряд, ты угадываешь приём по соседству. Перемешанные задачи заставляют каждый раз выбирать решение — именно этого потребует работа.</p>
+        <p class="mth-here"><b>Здесь:</b> «Повторение» смешивает карточки разных недель. Раз в неделю возвращайся в «Практику» к задачам прошлых тем или генерируй новые по старым неделям.</p>
+        <button class="btn sm ghost" data-tab="practice">Открыть «Практику»</button>
+      </article>
+      <article class="mth-card" style="--mc:var(--m4)">
+        <span class="mth-n">04</span><h4>Спрашивай «почему»</h4>
+        <p>Факт, связанный с объяснением, держится в памяти лучше одиночного. Вопрос «почему так, а не иначе» встраивает новое в то, что ты уже знаешь.</p>
+        <p class="mth-here"><b>Здесь:</b> карточки <span class="mth-tag t-why">Почему так?</span> в разборах. Если объяснение не сложилось — спроси наставника: он разъяснит, но не напишет решение за тебя.</p>
+        <button class="btn sm ghost" data-tab="route">К разборам</button>
+      </article>
+      <article class="mth-card" style="--mc:var(--m5)">
+        <span class="mth-n">05</span><h4>Опирайся на конкретные примеры</h4>
+        <p>Абстрактное правило понятнее, когда видишь его в живой ситуации. Ещё лучше — несколько разных примеров одной идеи: так ты отделяешь суть от случайных деталей.</p>
+        <p class="mth-here"><b>Здесь:</b> каждый разбор начинается с «Ситуации» — реальной задачи, где тема нужна. Код из примеров открывается кнопкой «В песочницу», чтобы его можно было менять.</p>
+        <button class="btn sm ghost" data-tab="play">Открыть песочницу</button>
+      </article>
+      <article class="mth-card" style="--mc:var(--m6)">
+        <span class="mth-n">06</span><h4>Соединяй слова и схемы</h4>
+        <p>Текст и картинка — два разных канала памяти. Схема рядом с объяснением запоминается лучше, чем то и другое по отдельности, особенно если ты рисуешь её сам.</p>
+        <p class="mth-here"><b>Здесь:</b> таблицы, диаграммы и аналогии «На пальцах» в разборах, карта пути на главной. Привычка: после урока набросай схему темы на бумаге — запрос → сервер → база, блок → поток → сетка.</p>
+        <button class="btn sm ghost" data-tab="today">Карта пути</button>
+      </article>
+    </div>
+
+    <div class="split mth-split">
+      <div class="mth-box">
+        <h3>Код: сначала предскажи</h3>
+        <p>Методика PRIMM придумана для обучения программированию. Читать чужой код и угадывать результат — отдельный навык, и он появляется раньше, чем умение писать своё.</p>
+        <ol class="mth-steps">
+          <li><b>Predict</b> — прочитай код и предскажи результат. Карточка <span class="mth-tag t-predict">Предскажи</span> под каждым примером.</li>
+          <li><b>Run</b> — запусти в песочнице и сравни с предсказанием.</li>
+          <li><b>Investigate</b> — разберись, почему вышло именно так, особенно если ошибся.</li>
+          <li><b>Modify</b> — поменяй одну деталь и снова предскажи.</li>
+          <li><b>Make</b> — напиши своё: мини-задание и задачи недели.</li>
+        </ol>
+      </div>
+      <div class="mth-box">
+        <h3>Объясни своими словами</h3>
+        <p>Если не можешь объяснить тему простыми словами, ты её ещё не понял — только узнаёшь. Последний вопрос в каждом «Проверь себя» просит именно объяснения.</p>
+        <ul>
+          <li>Отвечай вслух или письменно, как будто объясняешь другу без опыта в IT.</li>
+          <li>Где запнулся или ушёл в общие слова — там пробел. Вернись к этому месту в уроке.</li>
+          <li>Сверяйся со «Словарём»: определение там — это минимум, который нужно уметь сказать сам.</li>
+        </ul>
+        <button class="btn sm ghost" data-tab="gloss">Открыть «Словарь»</button>
+      </div>
+    </div>
+
+    <h3 class="mth-h">Одно занятие за 30–40 минут</h3>
+    <div class="tbl"><table>
+      <thead><tr><th>Шаг</th><th>Время</th><th>Что делаешь</th><th>Приём</th></tr></thead>
+      <tbody>
+        <tr><td>Разминка</td><td>5 мин</td><td>Карточки в «Повторении» — то, что пора вспомнить сегодня.</td><td>паузы, вспоминание</td></tr>
+        <tr><td>Новое</td><td>10–15 мин</td><td>Тема недели и «Разобрать» у пункта. Отвечай на вопросы в разборе до того, как открыть ответ.</td><td>примеры, «почему»</td></tr>
+        <tr><td>Практика</td><td>15–20 мин</td><td>Задача в редакторе. Перед каждым запуском предскажи, что увидишь. Потом сломай код нарочно и почини.</td><td>PRIMM</td></tr>
+        <tr><td>Итог</td><td>2 мин</td><td>Одной-двумя фразами: что понял сегодня и что осталось неясным. Неясное — первым делом завтра.</td><td>объяснение</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3 class="mth-h">Ловушки, которые кажутся учёбой</h3>
+    <div class="mth-traps">
+      <div><b>Перечитывать урок</b><span>Текст становится знакомым, и кажется, что всё понятно. Вместо этого закрой урок и ответь на вопросы «Проверь себя».</span></div>
+      <div><b>Выделять маркером</b><span>Подсвеченное не запоминается само. Лучше выпиши термин и объясни его своими словами.</span></div>
+      <div><b>Сразу смотреть решение</b><span>Готовый ответ выглядит очевидным, но ты не тренировал поиск. Подсказки открываются по одной, эталон — после трёх попыток.</span></div>
+      <div><b>Учить всё за один вечер</b><span>Перед собеседованием это помогает на день, через неделю почти ничего не остаётся. Короткие занятия почти каждый день надёжнее.</span></div>
+    </div>
+
+    <div class="split">
+      <div><h3>Правила платформы</h3><ul>
+        <li>Не вставляй код, который не можешь объяснить построчно.</li>
+        <li>Ошибка — подсказка. Прочитай сообщение в консоли, найди строку, проверяй гипотезы по одной.</li>
+        <li>Наставник объясняет и подсказывает, но не пишет решение за тебя.</li>
+        <li>Застрял — задержись на неделе. Отставание от календаря не провал.</li>
+        <li>Ctrl + Enter в редакторе — запустить, Ctrl + / — закомментировать строку.</li>
+      </ul></div>
+      <div><h3>Что установить к неделе 2</h3><ul>
+        <li>Chrome или Firefox с DevTools</li>
+        <li>VS Code + Prettier, ESLint</li>
+        <li>Git и аккаунт GitHub, Node.js LTS</li>
+        <li>Для бэкенда: бесплатная база в Neon, Docker Desktop, Bruno или Postman для запросов</li>
+      </ul></div>
+    </div>
+
+    <p class="mth-src">Источники: Weinstein, Madan, Sumeracki, <a href="https://link.springer.com/article/10.1186/s41235-017-0087-y" target="_blank" rel="noopener">Teaching the science of learning</a> (Cognitive Research, 2018) · Dunlosky и др., <a href="https://journals.sagepub.com/doi/10.1177/1529100612453266" target="_blank" rel="noopener">Improving Students’ Learning With Effective Learning Techniques</a> (2013) · Raspberry Pi Foundation, <a href="https://static.raspberrypi.org/files/curriculum/quickreads/11-Pedagogy_Summary_PRIMM_V4_2023.pdf" target="_blank" rel="noopener">PRIMM</a> · <a href="https://www.learningscientists.org/" target="_blank" rel="noopener">The Learning Scientists</a></p>
+  </section>
+
+  <section id="tab-ready" class="panel" hidden>
+    <h2 id="readyTitle">Готов к работе?</h2>
+    <p>Отмечай честно. Когда закрыто 9 из 10 — начинай откликаться, не дожидаясь идеала.</p>
+    <ul class="checks" id="readyList"></ul>
+    <div class="split">
+      <div><h3>Какие вакансии смотреть</h3><ul id="rolesList"></ul></div>
+      <div><h3>Как искать</h3><ul>
+        <li>В сопроводительном письме: какая задача у компании и какой твой проект её закрывает.</li>
+        <li>Вопросы с каждого собеседования разбирай с наставником.</li>
+        <li>Проверь, работает ли компания с твоей страной и форматом оформления.</li>
+      </ul></div>
+    </div>
+  </section>
+  <section id="tab-account" class="panel" hidden></section>
+  <section id="tab-admin" class="panel" hidden></section>
+  <section id="tab-vacancies" class="panel" hidden></section>
+  <section id="tab-applications" class="panel" hidden></section>
+  <section id="tab-candidate" class="panel" hidden></section>
+  <section id="tab-assessment" class="panel" hidden></section>
+  <section id="tab-sources" class="panel" hidden></section>
+  <p class="store" id="storeNote"></p>
+  </main>
+  <nav class="bottombar" aria-label="Быстрые разделы">
+    <button data-tab="today"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/></svg><span>Сегодня</span></button>
+    <button data-tab="route"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg><span>Маршрут</span></button>
+    <button data-tab="practice"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg><span>Практика</span></button>
+    <button data-tab="cards"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="14" height="13" rx="2"/><path d="M7 3h12a2 2 0 012 2v12"/></svg><span>Повторение</span></button>
+    <button id="moreBtn" aria-label="Все разделы"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Ещё</span></button>
+  </nav>
+</div>
+<div class="onb" id="onb" hidden role="dialog" aria-modal="true" aria-labelledby="onbTitle"></div>
+
+<div class="lab" id="lab" hidden role="dialog" aria-modal="true" aria-labelledby="labTitle" data-pane="code" data-mode="web">
+  <div class="lab-top">
+    <button class="btn ghost sm" id="labClose" aria-label="Закрыть лабораторию">← Назад</button>
+    <div class="lab-title" id="labTitleBox"><b id="labTitle">Задача</b><small id="labSub"></small></div>
+    <span class="lab-score" id="labScore" hidden></span>
+    <button class="btn ghost sm" id="labRun" title="Ctrl + Enter">▶ Запустить</button>
+    <button class="btn sm cta" id="labCheck" title="Ctrl + Shift + Enter">Проверить</button>
+  </div>
+  <div class="lab-switch" role="group" aria-label="Панели">
+    <button data-pane="task" aria-pressed="false">Задание</button>
+    <button data-pane="code" aria-pressed="true">Код</button>
+    <button data-pane="out" aria-pressed="false">Результат</button>
+  </div>
+  <div class="lab-body">
+    <section class="pane pane-task" id="labTask"></section>
+    <section class="pane pane-code">
+      <div class="files" id="labFiles" role="tablist" aria-label="Файлы"></div>
+      <div class="editor" id="labEditor"></div>
+      <div class="keybar" id="labKeys" role="toolbar" aria-label="Символы для кода">
+        <button type="button" class="wide" data-key="tab">Tab</button><button type="button" data-key="{}">{ }</button><button type="button" data-key="()">( )</button><button type="button" data-key="[]">[ ]</button><button type="button" data-key="<>">&lt; &gt;</button><button type="button" data-key="=">=</button><button type="button" data-key=";">;</button><button type="button" data-key=":">:</button><button type="button" data-key='""'>" "</button><button type="button" data-key="''">' '</button><button type="button" data-key="``">` `</button><button type="button" data-key="=>">=&gt;</button><button type="button" data-key=".">.</button><button type="button" data-key=",">,</button><button type="button" data-key="/">/</button><button type="button" data-key="$">$</button><button type="button" data-key="!">!</button><button type="button" data-key="&amp;">&amp;</button><button type="button" data-key="|">|</button><button type="button" data-key="#">#</button><button type="button" data-key="-">-</button><button type="button" data-key="+">+</button><button type="button" data-key="*">*</button><button type="button" class="wide" data-key="undo" aria-label="Отменить">↶</button>
+      </div>
+      <div class="code-foot">
+        <label><input type="checkbox" id="labAuto"> Автозапуск при правке</label>
+        <span id="labSaved"></span>
+        <button class="linkish" id="labReset">Сбросить код</button>
+      </div>
+    </section>
+    <section class="pane pane-out">
+      <div class="out-head"><span id="outLabel">Результат</span></div>
+      <div class="frame-wrap" id="frameWrap"></div>
+      <div class="sql-out" id="sqlOut" aria-live="polite"></div>
+      <form class="req" id="reqForm" autocomplete="off">
+        <div class="req-row">
+          <select id="reqMethod" aria-label="Метод"><option>GET</option><option>POST</option><option>PUT</option><option>PATCH</option><option>DELETE</option></select>
+          <input type="text" id="reqUrl" aria-label="Адрес" value="/api/">
+          <button class="btn sm">Отправить</button>
+        </div>
+        <textarea id="reqBody" rows="2" aria-label="Тело запроса" placeholder='Тело JSON, например {"title": "Новая задача"}' hidden></textarea>
+        <input type="text" id="reqHeaders" aria-label="Заголовки" placeholder="Заголовки: Authorization: Bearer token-boris; X-Client-Id: A">
+      </form>
+      <div class="console">
+        <div class="out-head"><span>Консоль <span id="conCount"></span></span><button class="linkish" id="conClear">Очистить</button></div>
+        <ul class="con-list" id="conList" aria-live="polite"></ul>
+      </div>
+    </section>
+  </div>
+</div>
+<div class="toast" id="toast" hidden role="status"></div>
+
+<script src="/js/data-weeks.js"></script>
+<script src="/js/data-ex.js"></script>
+<script src="/js/lessons-extra.js"></script>
+<script src="/js/quiz-extra.js"></script>
+<script src="/js/terms.js"></script>
+<script src="/js/data-ex-backend.js"></script>
+<script src="/js/data-ex-more.js"></script>
+<script src="/js/interview-practice.js"></script>
+<script src="/js/career.js"></script>
+<script src="/js/career-admin.js"></script>
+<script src="/js/app.js"></script>
+<script src="/js/lesson-art.js"></script>
+<script src="/js/visuals.js"></script>
+<script src="/js/game.js"></script>
+<script src="/js/extras.js"></script>
+<script src="/js/account.js"></script>
+</body>
+</html>
